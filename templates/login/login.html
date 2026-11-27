@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -85,6 +86,86 @@
 
             top: 20%;
             right: 8%;
+        }
+
+
+        /* =========================
+           BOTÃO VOLTAR AO INÍCIO
+        ========================= */
+
+        .botao-voltar {
+            position: fixed;
+
+            top: 28px;
+            left: 28px;
+
+            width: 58px;
+            height: 58px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #287ed0,
+                    #1556a5
+                );
+
+            border: 2px solid rgba(255, 255, 255, 0.65);
+
+            border-radius: 50%;
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            box-shadow:
+                0 7px 20px
+                rgba(21, 86, 165, 0.25);
+
+            z-index: 10;
+
+            transition:
+                transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background 0.2s ease;
+        }
+
+        .botao-voltar:hover {
+            transform:
+                translateY(-3px) scale(1.06);
+
+            box-shadow:
+                0 10px 25px
+                rgba(21, 86, 165, 0.35);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #368ee5,
+                    #1b63b8
+                );
+        }
+
+        .botao-voltar:active {
+            transform: scale(0.96);
+        }
+
+        .botao-voltar svg {
+            width: 30px;
+            height: 30px;
+
+            fill: none;
+
+            stroke: currentColor;
+
+            stroke-width: 2.5;
+
+            stroke-linecap: round;
+
+            stroke-linejoin: round;
         }
 
 
@@ -558,6 +639,19 @@
                 padding: 12px;
             }
 
+            .botao-voltar {
+                top: 14px;
+                left: 14px;
+
+                width: 48px;
+                height: 48px;
+            }
+
+            .botao-voltar svg {
+                width: 26px;
+                height: 26px;
+            }
+
             .login-wrapper {
                 border-radius: 25px;
             }
@@ -612,6 +706,28 @@
 <body>
 
 
+    <!-- =========================
+         BOTÃO VOLTAR AO INÍCIO
+    ========================== -->
+
+    <a
+        href="{{ url_for('index') }}"
+        class="botao-voltar"
+        aria-label="Voltar para o início"
+        title="Voltar para o início"
+    >
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+
+            <path d="M19 12H5"></path>
+
+            <path d="M12 19l-7-7 7-7"></path>
+
+        </svg>
+
+    </a>
+
+
     <!-- DECORAÇÕES DO FUNDO -->
 
     <div class="background-shape shape-one"></div>
@@ -634,7 +750,11 @@
 
             <div class="logo-container">
 
-                <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo Tudo bem aí?" class="logo">
+                <img
+                    src="{{ url_for('static', filename='img/logo.png') }}"
+                    alt="Logo Tudo bem aí?"
+                    class="logo"
+                >
 
             </div>
 
@@ -705,8 +825,15 @@
                                 ✉
                             </span>
 
-                            <input type="email" id="email" name="email" class="form-control"
-                                placeholder="Digite seu e-mail" autocomplete="email" required>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-control"
+                                placeholder="Digite seu e-mail"
+                                autocomplete="email"
+                                required
+                            >
 
                         </div>
 
@@ -728,8 +855,15 @@
                                 🔒
                             </span>
 
-                            <input type="password" id="senha" name="senha" class="form-control"
-                                placeholder="Digite sua senha" autocomplete="current-password" required>
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                class="form-control"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
 
                         </div>
 
@@ -739,7 +873,11 @@
 
                     <!-- BOTÃO -->
 
-                    <button type="submit" class="btn-login" id="btnLogin">
+                    <button
+                        type="submit"
+                        class="btn-login"
+                        id="btnLogin"
+                    >
                         Entrar
                     </button>
 
@@ -787,86 +925,186 @@
 
 
 
+    <!-- =========================
+         FIREBASE
+    ========================== -->
+
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
     <script src="{{ url_for('static', filename='js/firebase-config.js') }}"></script>
+
+
+    <!-- =========================
+         SCRIPT DE LOGIN
+    ========================== -->
+
     <script>
-        const loginForm = document.getElementById("loginForm");
-        const btnLogin = document.getElementById("btnLogin");
-        const mensagem = document.getElementById("mensagem");
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+        const btnLogin =
+            document.getElementById("btnLogin");
+
+        const mensagem =
+            document.getElementById("mensagem");
+
+
+        /* =========================
+           TRADUZIR ERROS DO FIREBASE
+        ========================== */
 
         function traduzirErroLogin(codigo, mensagemPadrao) {
+
             switch (codigo) {
+
                 case "auth/user-not-found":
                 case "auth/wrong-password":
                 case "auth/invalid-credential":
+
                     return "E-mail ou senha incorretos. Por favor, verifique seus dados.";
+
                 case "auth/invalid-email":
+
                     return "O formato do e-mail informado é inválido.";
+
                 case "auth/user-disabled":
+
                     return "Esta conta de usuário foi temporariamente desativada.";
+
                 case "auth/too-many-requests":
+
                     return "Muitas tentativas sem sucesso. Aguarde alguns instantes antes de tentar novamente.";
+
                 case "auth/network-request-failed":
+
                     return "Falha de conexão. Verifique sua rede e tente novamente.";
+
                 default:
+
                     return mensagemPadrao || "Não foi possível realizar o login. Tente novamente.";
+
             }
+
         }
 
+
+        /* =========================
+           REALIZAR LOGIN
+        ========================== */
+
         loginForm.addEventListener("submit", async function (event) {
+
             event.preventDefault();
 
-            const email = document.getElementById("email").value.trim();
-            const senha = document.getElementById("senha").value;
+
+            const email =
+                document.getElementById("email").value.trim();
+
+            const senha =
+                document.getElementById("senha").value;
+
 
             mensagem.innerHTML = "";
 
+
             if (!email || !senha) {
+
                 mensagem.innerHTML = `
+
                     <div class="alert alert-danger">
+
                         Por favor, informe seu e-mail e sua senha para entrar.
+
                     </div>
+
                 `;
+
                 return;
+
             }
+
 
             btnLogin.disabled = true;
+
             btnLogin.textContent = "Entrando...";
 
-            try {
-                // Realiza login diretamente no Firebase Authentication
-                const user = await AuthService.login(email, senha);
 
-                const nomeExibicao = user.displayName ? `Olá, ${user.displayName}!` : "Bem-vindo(a) de volta!";
+            try {
+
+                // Realiza login diretamente no Firebase Authentication
+
+                const user =
+                    await AuthService.login(email, senha);
+
+
+                const nomeExibicao = user.displayName
+                    ? `Olá, ${user.displayName}!`
+                    : "Bem-vindo(a) de volta!";
+
 
                 mensagem.innerHTML = `
+
                     <div class="alert alert-success">
-                        Login realizado com sucesso! ${nomeExibicao} Redirecionando...
+
+                        Login realizado com sucesso!
+                        ${nomeExibicao}
+                        Redirecionando...
+
                     </div>
+
                 `;
+
 
                 setTimeout(function () {
-                    window.location.href = "{{ url_for('dashboard') }}";
+
+                    window.location.href =
+                        "{{ url_for('dashboard') }}";
+
                 }, 1000);
 
-            } catch (erro) {
-                console.error("Erro no login Firebase:", erro);
 
-                const mensagemAmigavel = traduzirErroLogin(erro.code, erro.message);
+            } catch (erro) {
+
+                console.error(
+                    "Erro no login Firebase:",
+                    erro
+                );
+
+
+                const mensagemAmigavel =
+                    traduzirErroLogin(
+                        erro.code,
+                        erro.message
+                    );
+
 
                 mensagem.innerHTML = `
+
                     <div class="alert alert-danger">
+
                         ${mensagemAmigavel}
+
                     </div>
+
                 `;
 
+
                 btnLogin.disabled = false;
+
                 btnLogin.textContent = "Entrar";
+
             }
+
         });
+
     </script>
+
+
 </body>
 
 </html>

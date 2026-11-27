@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -220,6 +221,16 @@
             background: linear-gradient(135deg, #76aae7, #6699dc);
             color: #ffffff;
             border-bottom-right-radius: 4px;
+        }
+
+        /* FORMATAÇÃO DA MENSAGEM INICIAL */
+
+        .mensagem-inicial {
+            white-space: normal;
+        }
+
+        .mensagem-inicial p + p {
+            margin-top: 12px;
         }
 
         /* RODAPÉ */
@@ -695,15 +706,17 @@
                             🌱
                         </div>
 
-                        <div class="mensagem-balao">
-                            Olá! 💙 Que bom ter você por aqui.
+                        <div class="mensagem-balao mensagem-inicial">
 
-                            <br><br>
+                            <p>Olá! 💙 Que bom ter você por aqui.</p>
 
-                            Você pode escolher uma das sugestões abaixo
-                            ou escrever sua própria mensagem.
-                            Estou aqui para ajudar você a refletir
-                            sobre o que está sentindo.
+                            <p>
+                                Você pode escolher uma das sugestões abaixo
+                                ou escrever sua própria mensagem.
+                                Estou aqui para ajudar você a refletir
+                                sobre o que está sentindo.
+                            </p>
+
                         </div>
 
                     </div>
@@ -900,7 +913,9 @@
 
     <script>
 
+        // =========================================================
         // ELEMENTOS DA PÁGINA
+        // =========================================================
 
         const formMensagem = document.getElementById("formMensagem");
         const campoMensagem = document.getElementById("campoMensagem");
@@ -911,7 +926,19 @@
         const chatBody = document.getElementById("chatBody");
 
 
+        // =========================================================
+        // HISTÓRICO DA CONVERSA
+        // =========================================================
+
+        // Guarda as mensagens enquanto a página estiver aberta.
+        // Não salva conversas permanentemente.
+
+        let historicoConversa = [];
+
+
+        // =========================================================
         // ABRIR E FECHAR MENU
+        // =========================================================
 
         function fecharMenu() {
 
@@ -926,6 +953,10 @@
 
         function alternarMenu() {
 
+            if (botaoMenu.disabled) {
+                return;
+            }
+
             const aberto = perguntasMenu.classList.toggle("aberto");
 
             barraPergunta.classList.toggle("aberta", aberto);
@@ -938,7 +969,9 @@
         botaoMenu.addEventListener("click", alternarMenu);
 
 
+        // =========================================================
         // ADICIONAR MENSAGENS AO CHAT
+        // =========================================================
 
         function adicionarMensagem(tipo, texto) {
 
@@ -989,7 +1022,9 @@
         }
 
 
+        // =========================================================
         // ENVIAR MENSAGEM PARA O GEMINI
+        // =========================================================
 
         async function enviarMensagem(texto) {
 
@@ -999,7 +1034,6 @@
                 return;
             }
 
-
             fecharMenu();
 
             campoMensagem.value = "";
@@ -1007,10 +1041,10 @@
             adicionarMensagem("usuario", mensagem);
 
 
+            // Bloqueia os controles durante a resposta
+
             botaoEnviar.disabled = true;
-
             botaoMenu.disabled = true;
-
             campoMensagem.disabled = true;
 
 
@@ -1020,23 +1054,36 @@
             );
 
 
+            const controlador = new AbortController();
+
+            const limiteTempo = setTimeout(() => {
+
+                controlador.abort();
+
+            }, 150000);
+
+
             try {
+
+                // Envia a mensagem atual e o histórico anterior
 
                 const respostaHttp = await fetch("/api/chat", {
 
                     method: "POST",
 
                     headers: {
-
                         "Content-Type": "application/json"
-
                     },
 
                     body: JSON.stringify({
 
-                        message: mensagem
+                        message: mensagem,
 
-                    })
+                        history: historicoConversa
+
+                    }),
+
+                    signal: controlador.signal
 
                 });
 
@@ -1047,29 +1094,85 @@
                 if (!respostaHttp.ok) {
 
                     throw new Error(
-                        dados.error || "Não foi possível enviar sua mensagem."
+
+                        dados.error ||
+                        "Não foi possível obter uma resposta. Tente novamente."
+
                     );
 
                 }
 
 
-                balaoResposta.textContent =
-                    dados.response || "Não consegui gerar uma resposta agora.";
+                const respostaIA = dados.response;
+
+
+                if (!respostaIA) {
+
+                    throw new Error(
+                        "A inteligência artificial não retornou uma resposta."
+                    );
+
+                }
+
+
+                // Exibe a resposta da inteligência artificial
+
+                balaoResposta.textContent = respostaIA;
+
+
+                // Salva as mensagens somente após uma resposta bem-sucedida
+
+                historicoConversa.push({
+
+                    role: "user",
+
+                    content: mensagem
+
+                });
+
+
+                historicoConversa.push({
+
+                    role: "model",
+
+                    content: respostaIA
+
+                });
+
+
+                // Mantém as 20 mensagens mais recentes
+
+                if (historicoConversa.length > 20) {
+
+                    historicoConversa = historicoConversa.slice(-20);
+
+                }
 
 
             } catch (erro) {
 
                 console.error("Erro ao conversar com a API:", erro);
 
-                balaoResposta.textContent =
-                    erro.message || "Ocorreu um erro de conexão. Tente novamente.";
+
+                if (erro.name === "AbortError") {
+
+                    balaoResposta.textContent =
+                        "A resposta está demorando mais que o esperado. Tente novamente.";
+
+                } else {
+
+                    balaoResposta.textContent =
+                        erro.message ||
+                        "Ocorreu um erro de conexão. Tente novamente.";
+
+                }
 
             } finally {
 
+                clearTimeout(limiteTempo);
+
                 botaoEnviar.disabled = false;
-
                 botaoMenu.disabled = false;
-
                 campoMensagem.disabled = false;
 
                 campoMensagem.focus();
@@ -1088,7 +1191,9 @@
         }
 
 
-        // ENVIO PELO BOTÃO OU PELA TECLA ENTER
+        // =========================================================
+        // ENVIAR MENSAGEM PELO FORMULÁRIO
+        // =========================================================
 
         formMensagem.addEventListener("submit", function(event) {
 
@@ -1099,36 +1204,38 @@
         });
 
 
-        // ENVIO PELAS SUGESTÕES E PERGUNTAS DO MENU
+        // =========================================================
+        // SUGESTÕES RÁPIDAS E PERGUNTAS DO MENU
+        // =========================================================
 
-        document.querySelectorAll(".pergunta, .sugestao").forEach(
-            function(botao) {
+        document.querySelectorAll("[data-pergunta]").forEach(function(botao) {
 
-                botao.addEventListener("click", function(event) {
+            botao.addEventListener("click", function() {
 
-                    event.stopPropagation();
+                if (botaoEnviar.disabled) {
+                    return;
+                }
 
-                    const pergunta = this.dataset.pergunta;
+                const pergunta = botao.getAttribute("data-pergunta");
 
-                    enviarMensagem(pergunta);
+                enviarMensagem(pergunta);
 
-                });
+            });
 
-            }
-        );
+        });
 
 
+        // =========================================================
         // FECHAR MENU AO CLICAR FORA DELE
+        // =========================================================
 
         document.addEventListener("click", function(event) {
 
-            const clicouNoMenu =
-                perguntasMenu.contains(event.target);
+            const clicouNoMenu = perguntasMenu.contains(event.target);
 
-            const clicouNoBotaoMenu =
-                botaoMenu.contains(event.target);
+            const clicouNoBotao = botaoMenu.contains(event.target);
 
-            if (!clicouNoMenu && !clicouNoBotaoMenu) {
+            if (!clicouNoMenu && !clicouNoBotao) {
 
                 fecharMenu();
 

@@ -1,14 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Meu perfil | Tudo bem aí?</title>
 
@@ -17,9 +14,7 @@
         content="Visualize as informações da sua conta no Tudo bem aí?"
     >
 
-
     <style>
-
         /* =====================================================
            RESET
         ====================================================== */
@@ -30,33 +25,22 @@
             padding: 0;
         }
 
-
         html {
             scroll-behavior: smooth;
         }
 
-
         body {
-
             min-height: 100vh;
-
-            font-family:
-                Arial,
-                Helvetica,
-                sans-serif;
-
+            font-family: Arial, Helvetica, sans-serif;
             color: #174d8c;
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #f5fbff 0%,
-                    #eaf6ff 48%,
-                    #f7fcff 100%
-                );
-
+            background: linear-gradient(
+                135deg,
+                #f5fbff 0%,
+                #eaf6ff 48%,
+                #f7fcff 100%
+            );
         }
-
 
         /* =====================================================
            FUNDO DECORATIVO
@@ -64,117 +48,74 @@
 
         body::before,
         body::after {
-
             content: "";
-
             position: fixed;
-
             border-radius: 50%;
-
-            background:
-                rgba(174, 215, 249, 0.28);
-
+            background: rgba(174, 215, 249, 0.28);
             z-index: -1;
-
             pointer-events: none;
-
         }
-
 
         body::before {
-
             width: 430px;
             height: 430px;
-
             top: -210px;
             left: -200px;
-
         }
-
 
         body::after {
-
             width: 320px;
             height: 320px;
-
             right: -145px;
             bottom: -130px;
-
         }
-
 
         /* =====================================================
            PÁGINA
         ====================================================== */
 
         .perfil-page {
-
             width: 100%;
-
-            min-height:
-                calc(100vh - 82px);
+            min-height: calc(100vh - 82px);
 
             display: flex;
-
             justify-content: center;
-
             align-items: flex-start;
 
-            padding:
-                44px 24px
-                65px;
-
+            padding: 44px 24px 65px;
         }
-
 
         /* =====================================================
            CARTÃO PRINCIPAL
         ====================================================== */
 
         .perfil-card {
-
             width: 100%;
-
             max-width: 700px;
 
-            background:
-                rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.94);
 
             border-radius: 24px;
+            padding: 30px 44px 42px;
 
-            padding:
-                30px 44px
-                42px;
+            box-shadow: 0 18px 50px rgba(68, 132, 177, 0.13);
 
-            box-shadow:
-                0 18px 50px
-                rgba(68, 132, 177, 0.13);
-
-            border:
-                1px solid
-                rgba(117, 181, 226, 0.10);
-
+            border: 1px solid rgba(117, 181, 226, 0.10);
         }
-
 
         /* =====================================================
            VOLTAR
         ====================================================== */
 
         .voltar {
-
             display: inline-flex;
-
             align-items: center;
-
             gap: 9px;
 
             color: #1461ad;
-
             text-decoration: none;
 
             font-size: 18px;
-
             font-weight: 600;
 
             margin-bottom: 8px;
@@ -182,266 +123,164 @@
             transition:
                 color 0.2s ease,
                 transform 0.2s ease;
-
         }
-
 
         .voltar:hover {
-
             color: #0e4e92;
-
-            transform:
-                translateX(-2px);
-
+            transform: translateX(-2px);
         }
 
-
         .voltar svg {
-
             width: 23px;
             height: 23px;
 
             fill: none;
-
             stroke: currentColor;
-
             stroke-width: 2.3;
-
             stroke-linecap: round;
-
             stroke-linejoin: round;
-
         }
-
 
         /* =====================================================
            CABEÇALHO
         ====================================================== */
 
         .perfil-header {
-
             text-align: center;
-
             margin-top: 8px;
-
             margin-bottom: 30px;
-
         }
-
 
         .perfil-header h1 {
-
             color: #064d96;
-
             font-size: 39px;
-
             line-height: 1.1;
-
             font-weight: 700;
-
             margin-bottom: 8px;
-
         }
-
 
         .perfil-header p {
-
             color: #7196c4;
-
             font-size: 19px;
-
             line-height: 1.4;
-
         }
 
-
         /* =====================================================
-           FOTO DO GOOGLE
+           FOTO
         ====================================================== */
 
         .foto-container {
-
             display: flex;
-
             justify-content: center;
-
             margin-bottom: 22px;
-
         }
 
-
         .foto-google {
-
             width: 118px;
             height: 118px;
 
             border-radius: 50%;
-
             object-fit: cover;
-
             display: block;
 
-            border:
-                5px solid
-                #ffffff;
+            border: 5px solid #ffffff;
 
-            box-shadow:
-                0 8px 25px
-                rgba(46, 120, 188, 0.18);
+            box-shadow: 0 8px 25px rgba(46, 120, 188, 0.18);
 
-            background:
-                #e1f0ff;
-
+            background: #e1f0ff;
         }
 
-
         /* =====================================================
-           ÁREA DO E-MAIL
+           E-MAIL
         ====================================================== */
 
         .email-box {
-
             width: 100%;
-
             min-height: 88px;
 
-            border:
-                2px solid
-                #c5e3fc;
-
+            border: 2px solid #c5e3fc;
             border-radius: 16px;
 
-            background:
-                rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.78);
 
             display: flex;
-
             align-items: center;
 
-            padding:
-                15px 20px;
-
+            padding: 15px 20px;
             margin-bottom: 28px;
-
         }
 
-
         .email-icon {
-
             width: 46px;
             height: 46px;
 
             flex-shrink: 0;
-
             border-radius: 50%;
 
-            background:
-                #e5f2ff;
+            background: #e5f2ff;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
             margin-right: 15px;
-
         }
 
-
         .email-icon svg {
-
             width: 25px;
             height: 25px;
 
             fill: none;
-
             stroke: #1767b5;
-
             stroke-width: 1.8;
-
             stroke-linecap: round;
-
             stroke-linejoin: round;
-
         }
-
 
         .email-conteudo {
-
             min-width: 0;
-
             flex: 1;
-
         }
-
 
         .email-label {
-
             display: block;
-
             color: #0b4f97;
-
             font-size: 14px;
-
             font-weight: 700;
-
             margin-bottom: 5px;
-
         }
-
 
         .email {
-
             color: #557eaf;
-
             font-size: 17px;
-
             font-weight: 500;
-
             word-break: break-word;
-
         }
-
 
         /* =====================================================
            AÇÕES
         ====================================================== */
 
         .acoes {
-
             display: flex;
-
             flex-direction: column;
-
             gap: 14px;
-
         }
 
-
         .acao {
-
             width: 100%;
-
             min-height: 59px;
 
             border-radius: 15px;
-
-            padding:
-                0 20px;
+            padding: 0 20px;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
-
             gap: 10px;
 
             font-family: inherit;
-
             font-size: 17px;
-
             font-weight: 700;
 
             cursor: pointer;
@@ -450,339 +289,245 @@
                 transform 0.2s ease,
                 box-shadow 0.2s ease,
                 background 0.2s ease;
-
         }
-
 
         .acao:hover {
-
-            transform:
-                translateY(-2px);
-
+            transform: translateY(-2px);
         }
 
+        .acao:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
 
         .acao svg {
-
             width: 21px;
             height: 21px;
 
             fill: none;
-
             stroke: currentColor;
-
             stroke-width: 2;
-
             stroke-linecap: round;
-
             stroke-linejoin: round;
-
         }
-
 
         /* =====================================================
            SAIR
         ====================================================== */
 
         .acao-sair {
-
-            border:
-                2px solid
-                #b9dcf8;
-
-            background:
-                #f5fbff;
-
-            color:
-                #1767b5;
-
+            border: 2px solid #b9dcf8;
+            background: #f5fbff;
+            color: #1767b5;
         }
-
 
         .acao-sair:hover {
-
-            background:
-                #eaf6ff;
-
-            box-shadow:
-                0 7px 18px
-                rgba(45, 124, 190, 0.10);
-
+            background: #eaf6ff;
+            box-shadow: 0 7px 18px rgba(45, 124, 190, 0.10);
         }
-
 
         /* =====================================================
            EXCLUIR CONTA
         ====================================================== */
 
         .acao-excluir {
-
-            border:
-                2px solid
-                #f0c4c4;
-
-            background:
-                #fffafa;
-
-            color:
-                #c65353;
-
+            border: 2px solid #f0c4c4;
+            background: #fffafa;
+            color: #c65353;
         }
-
 
         .acao-excluir:hover {
-
-            background:
-                #fff1f1;
-
-            box-shadow:
-                0 7px 18px
-                rgba(190, 72, 72, 0.10);
-
+            background: #fff1f1;
+            box-shadow: 0 7px 18px rgba(190, 72, 72, 0.10);
         }
-
 
         /* =====================================================
            OBSERVAÇÃO
         ====================================================== */
 
         .aviso-exclusao {
-
             margin-top: 18px;
-
             text-align: center;
-
-            color:
-                #91a8c2;
-
+            color: #91a8c2;
             font-size: 13px;
-
             line-height: 1.5;
-
         }
 
-
         /* =====================================================
-           NOTIFICAÇÕES PERSONALIZADAS
+           NOTIFICAÇÕES
         ====================================================== */
 
         .notificacao-overlay {
-
             position: fixed;
-
             inset: 0;
-
             z-index: 9999;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
             padding: 20px;
 
-            background:
-                rgba(24, 76, 124, 0.20);
+            background: rgba(24, 76, 124, 0.20);
 
-            backdrop-filter:
-                blur(5px);
-
-            -webkit-backdrop-filter:
-                blur(5px);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
 
             opacity: 0;
-
             visibility: hidden;
 
             transition:
                 opacity 0.22s ease,
                 visibility 0.22s ease;
-
         }
-
 
         .notificacao-overlay.visivel {
-
             opacity: 1;
-
             visibility: visible;
-
         }
-
 
         /* =====================================================
            CARTÃO DA NOTIFICAÇÃO
         ====================================================== */
 
         .notificacao-card {
-
             width: 100%;
-
             max-width: 455px;
 
-            background:
-                rgba(255, 255, 255, 0.98);
+            background: rgba(255, 255, 255, 0.98);
 
-            border:
-                1px solid
-                rgba(117, 181, 226, 0.16);
-
+            border: 1px solid rgba(117, 181, 226, 0.16);
             border-radius: 22px;
 
-            padding:
-                30px;
+            padding: 30px;
 
-            box-shadow:
-                0 22px 60px
-                rgba(42, 104, 153, 0.22);
+            box-shadow: 0 22px 60px rgba(42, 104, 153, 0.22);
 
-            transform:
-                translateY(15px)
-                scale(0.97);
+            transform: translateY(15px) scale(0.97);
 
-            transition:
-                transform 0.22s ease;
-
+            transition: transform 0.22s ease;
         }
 
-
-        .notificacao-overlay.visivel
-        .notificacao-card {
-
-            transform:
-                translateY(0)
-                scale(1);
-
+        .notificacao-overlay.visivel .notificacao-card {
+            transform: translateY(0) scale(1);
         }
-
 
         /* =====================================================
-           ÍCONE DA NOTIFICAÇÃO
+           ÍCONE
         ====================================================== */
 
         .notificacao-icone {
-
             width: 58px;
-
             height: 58px;
 
-            margin:
-                0 auto 18px;
+            margin: 0 auto 18px;
 
             border-radius: 50%;
 
             display: flex;
-
             align-items: center;
-
             justify-content: center;
 
-            background:
-                #e5f3ff;
-
-            color:
-                #1767b5;
-
+            background: #e5f3ff;
+            color: #1767b5;
         }
-
 
         .notificacao-icone.perigo {
-
-            background:
-                #fff0f0;
-
-            color:
-                #c65353;
-
+            background: #fff0f0;
+            color: #c65353;
         }
 
-
         .notificacao-icone svg {
-
             width: 29px;
-
             height: 29px;
 
             fill: none;
-
             stroke: currentColor;
-
             stroke-width: 1.8;
-
             stroke-linecap: round;
-
             stroke-linejoin: round;
-
         }
 
-
         /* =====================================================
-           TEXTO DA NOTIFICAÇÃO
+           TEXTO
         ====================================================== */
 
         .notificacao-conteudo {
-
             text-align: center;
-
         }
-
 
         .notificacao-conteudo h2 {
-
-            color:
-                #064d96;
-
+            color: #064d96;
             font-size: 23px;
-
             line-height: 1.2;
-
             margin-bottom: 9px;
-
             font-weight: 700;
-
         }
-
 
         .notificacao-conteudo p {
-
-            color:
-                #7196c4;
-
+            color: #7196c4;
             font-size: 16px;
-
             line-height: 1.5;
-
         }
 
+        /* =====================================================
+           CAMPO DE SENHA PERSONALIZADO
+        ====================================================== */
+
+        .notificacao-input {
+            width: 100%;
+            height: 49px;
+
+            margin-top: 20px;
+            padding: 0 15px;
+
+            border: 2px solid #c5e3fc;
+            border-radius: 12px;
+
+            background: #f8fcff;
+            color: #174d8c;
+
+            font-family: inherit;
+            font-size: 16px;
+
+            outline: none;
+
+            transition:
+                border-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .notificacao-input:focus {
+            border-color: #2588e8;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(37, 136, 232, 0.12);
+        }
+
+        .notificacao-input::placeholder {
+            color: #91a8c2;
+        }
 
         /* =====================================================
            BOTÕES DA NOTIFICAÇÃO
         ====================================================== */
 
         .notificacao-acoes {
-
             display: flex;
-
             gap: 11px;
-
             margin-top: 25px;
-
         }
 
-
         .notificacao-btn {
-
             flex: 1;
-
             min-height: 50px;
 
             border-radius: 13px;
 
             font-family: inherit;
-
             font-size: 15px;
-
             font-weight: 700;
 
             cursor: pointer;
@@ -791,80 +536,49 @@
                 transform 0.2s ease,
                 background 0.2s ease,
                 box-shadow 0.2s ease;
-
         }
-
 
         .notificacao-btn:hover {
-
-            transform:
-                translateY(-1px);
-
+            transform: translateY(-1px);
         }
 
+        .notificacao-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
 
-        /* =====================================================
-           CANCELAR
-        ====================================================== */
+        /* CANCELAR */
 
         .notificacao-btn.cancelar {
-
-            border:
-                2px solid
-                #c5e3fc;
-
-            background:
-                #f5fbff;
-
-            color:
-                #1767b5;
-
+            border: 2px solid #c5e3fc;
+            background: #f5fbff;
+            color: #1767b5;
         }
-
 
         .notificacao-btn.cancelar:hover {
-
-            background:
-                #eaf6ff;
-
+            background: #eaf6ff;
         }
 
-
-        /* =====================================================
-           CONFIRMAR
-        ====================================================== */
+        /* CONFIRMAR */
 
         .notificacao-btn.confirmar {
+            border: 2px solid transparent;
 
-            border:
-                2px solid
-                transparent;
+            background: linear-gradient(
+                135deg,
+                #2588e8,
+                #2775d4
+            );
 
-            background:
-                linear-gradient(
-                    135deg,
-                    #2588e8,
-                    #2775d4
-                );
+            color: #ffffff;
 
-            color:
-                #ffffff;
-
-            box-shadow:
-                0 7px 17px
-                rgba(37, 125, 218, 0.20);
-
+            box-shadow: 0 7px 17px rgba(37, 125, 218, 0.20);
         }
-
 
         .notificacao-btn.confirmar:hover {
-
-            box-shadow:
-                0 9px 20px
-                rgba(37, 125, 218, 0.28);
-
+            box-shadow: 0 9px 20px rgba(37, 125, 218, 0.28);
         }
-
 
         /* =====================================================
            RESPONSIVIDADE
@@ -873,252 +587,135 @@
         @media (max-width: 700px) {
 
             .perfil-page {
-
-                min-height:
-                    calc(100vh - 76px);
-
-                padding:
-                    25px 15px
-                    45px;
-
+                min-height: calc(100vh - 76px);
+                padding: 25px 15px 45px;
             }
-
 
             .perfil-card {
-
-                padding:
-                    24px 20px
-                    30px;
-
+                padding: 24px 20px 30px;
                 border-radius: 20px;
-
             }
-
 
             .voltar {
-
                 font-size: 16px;
-
             }
-
 
             .perfil-header {
-
                 margin-top: 7px;
-
                 margin-bottom: 25px;
-
             }
-
 
             .perfil-header h1 {
-
                 font-size: 31px;
-
             }
-
 
             .perfil-header p {
-
                 font-size: 17px;
-
             }
-
 
             .foto-google {
-
                 width: 100px;
                 height: 100px;
-
             }
-
 
             .email-box {
-
                 min-height: 80px;
-
-                padding:
-                    13px 15px;
-
+                padding: 13px 15px;
             }
-
 
             .email-icon {
-
                 width: 42px;
                 height: 42px;
-
                 margin-right: 12px;
-
             }
-
 
             .email {
-
                 font-size: 15px;
-
             }
-
 
             .acao {
-
                 min-height: 56px;
-
                 font-size: 16px;
-
             }
-
 
             .notificacao-overlay {
-
-                padding:
-                    15px;
-
+                padding: 15px;
             }
-
 
             .notificacao-card {
-
-                padding:
-                    25px 20px;
-
-                border-radius:
-                    20px;
-
+                padding: 25px 20px;
+                border-radius: 20px;
             }
-
 
             .notificacao-icone {
-
                 width: 52px;
-
                 height: 52px;
-
-                margin-bottom:
-                    15px;
-
+                margin-bottom: 15px;
             }
-
 
             .notificacao-icone svg {
-
                 width: 26px;
-
                 height: 26px;
-
             }
-
 
             .notificacao-conteudo h2 {
-
-                font-size:
-                    21px;
-
+                font-size: 21px;
             }
-
 
             .notificacao-conteudo p {
-
-                font-size:
-                    15px;
-
+                font-size: 15px;
             }
-
 
             .notificacao-acoes {
-
-                margin-top:
-                    21px;
-
+                margin-top: 21px;
             }
-
 
             .notificacao-btn {
-
-                min-height:
-                    48px;
-
-                font-size:
-                    14px;
-
+                min-height: 48px;
+                font-size: 14px;
             }
-
         }
-
 
         @media (max-width: 400px) {
 
             .perfil-page {
-
-                padding:
-                    20px 11px
-                    35px;
-
+                padding: 20px 11px 35px;
             }
-
 
             .perfil-card {
-
-                padding:
-                    22px 15px
-                    28px;
-
+                padding: 22px 15px 28px;
             }
-
 
             .perfil-header h1 {
-
                 font-size: 28px;
-
             }
-
 
             .perfil-header p {
-
                 font-size: 16px;
-
             }
-
 
             .foto-google {
-
                 width: 92px;
                 height: 92px;
-
             }
-
 
             .email-box {
-
                 padding-left: 11px;
                 padding-right: 11px;
-
             }
-
 
             .email-icon {
-
                 margin-right: 9px;
-
             }
-
 
             .notificacao-acoes {
-
-                flex-direction:
-                    column-reverse;
-
+                flex-direction: column-reverse;
             }
-
         }
-
     </style>
-
 </head>
 
-
 <body>
-
 
     <!-- =====================================================
          NAVBAR
@@ -1135,57 +732,38 @@
 
         <section class="perfil-card">
 
-
             <!-- VOLTAR -->
 
-            <a
-                href="{{ url_for('dashboard') }}"
-                class="voltar"
-            >
+            <a href="{{ url_for('dashboard') }}" class="voltar">
 
-                <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                >
-
+                <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M19 12H5"></path>
-
                     <path d="M12 19l-7-7 7-7"></path>
-
                 </svg>
 
-                <span>
-                    Voltar
-                </span>
+                <span>Voltar</span>
 
             </a>
 
 
-            <!-- =================================================
-                 CABEÇALHO
-            ================================================== -->
+            <!-- CABEÇALHO -->
 
             <div class="perfil-header">
 
-                <h1>
-                    Meu perfil
-                </h1>
+                <h1>Meu perfil</h1>
 
-                <p>
-                    Informações da sua conta
-                </p>
+                <p>Informações da sua conta</p>
 
             </div>
 
 
-            <!-- =================================================
-                 FOTO DO GOOGLE
-            ================================================== -->
+            <!-- FOTO -->
 
             <div class="foto-container">
 
                 <img
                     class="foto-google"
+                    id="fotoUsuario"
                     src="https://www.gstatic.com/images/branding/product/1x/avatar_circle_blue_512dp.png"
                     alt="Foto do perfil"
                 >
@@ -1193,18 +771,13 @@
             </div>
 
 
-            <!-- =================================================
-                 E-MAIL
-            ================================================== -->
+            <!-- E-MAIL -->
 
             <div class="email-box">
 
                 <div class="email-icon">
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
 
                         <rect
                             x="3"
@@ -1214,23 +787,20 @@
                             rx="2"
                         ></rect>
 
-                        <path
-                            d="m3 7 9 6 9-6"
-                        ></path>
+                        <path d="m3 7 9 6 9-6"></path>
 
                     </svg>
 
                 </div>
 
-
                 <div class="email-conteudo">
 
                     <span class="email-label">
-                        Gmail
+                        E-mail da conta
                     </span>
 
-                    <span class="email">
-                        seuemail@gmail.com
+                    <span class="email" id="emailUsuario">
+                        Carregando...
                     </span>
 
                 </div>
@@ -1238,12 +808,9 @@
             </div>
 
 
-            <!-- =================================================
-                 AÇÕES
-            ================================================== -->
+            <!-- AÇÕES -->
 
             <div class="acoes">
-
 
                 <!-- SAIR -->
 
@@ -1251,30 +818,18 @@
                     type="button"
                     class="acao acao-sair"
                     id="btnSair"
+                    disabled
                 >
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
 
-                        <path
-                            d="M10 17l5-5-5-5"
-                        ></path>
-
-                        <path
-                            d="M15 12H3"
-                        ></path>
-
-                        <path
-                            d="M21 19V5a2 2 0 0 0-2-2h-5"
-                        ></path>
+                        <path d="M10 17l5-5-5-5"></path>
+                        <path d="M15 12H3"></path>
+                        <path d="M21 19V5a2 2 0 0 0-2-2h-5"></path>
 
                     </svg>
 
-                    <span>
-                        Sair
-                    </span>
+                    <span>Sair</span>
 
                 </button>
 
@@ -1285,52 +840,30 @@
                     type="button"
                     class="acao acao-excluir"
                     id="btnExcluir"
+                    disabled
                 >
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
 
-                        <path
-                            d="M4 7h16"
-                        ></path>
-
-                        <path
-                            d="M10 11v6"
-                        ></path>
-
-                        <path
-                            d="M14 11v6"
-                        ></path>
-
-                        <path
-                            d="M6 7l1 14h10l1-14"
-                        ></path>
-
-                        <path
-                            d="M9 7V4h6v3"
-                        ></path>
+                        <path d="M4 7h16"></path>
+                        <path d="M10 11v6"></path>
+                        <path d="M14 11v6"></path>
+                        <path d="M6 7l1 14h10l1-14"></path>
+                        <path d="M9 7V4h6v3"></path>
 
                     </svg>
 
-                    <span>
-                        Excluir conta
-                    </span>
+                    <span>Excluir conta</span>
 
                 </button>
-
 
             </div>
 
 
             <p class="aviso-exclusao">
-
                 A exclusão da conta é permanente
                 e não poderá ser desfeita.
-
             </p>
-
 
         </section>
 
@@ -1338,10 +871,42 @@
 
 
     <!-- =====================================================
-         SCRIPT
+         FIREBASE SDK
+    ====================================================== -->
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+
+    <!-- CONFIGURAÇÃO DO FIREBASE -->
+
+    <script src="{{ url_for('static', filename='js/firebase-config.js') }}"></script>
+
+
+    <!-- =====================================================
+         FUNCIONALIDADES DO PERFIL
     ====================================================== -->
 
     <script>
+
+        /* =====================================================
+           ELEMENTOS E ESTADO
+        ====================================================== */
+
+        const emailUsuario = document.getElementById("emailUsuario");
+
+        const fotoUsuario = document.getElementById("fotoUsuario");
+
+        const btnSair = document.getElementById("btnSair");
+
+        const btnExcluir = document.getElementById("btnExcluir");
+
+        let usuarioAtual = null;
+
+        let operacaoEmAndamento = false;
 
 
         /* =====================================================
@@ -1356,44 +921,27 @@
             callbackConfirmar = null
         ) {
 
-            const antiga =
-                document.querySelector(
-                    ".notificacao-overlay"
-                );
-
+            const antiga = document.querySelector(
+                ".notificacao-overlay"
+            );
 
             if (antiga) {
                 antiga.remove();
             }
 
-
-            /* Ícone */
-
             let icone = "";
-
 
             if (tipo === "perigo") {
 
                 icone = `
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
 
-                        <path
-                            d="M12 3 2.8 20h18.4L12 3Z"
-                        ></path>
+                        <path d="M12 3 2.8 20h18.4L12 3Z"></path>
 
-                        <path
-                            d="M12 9v5"
-                        ></path>
+                        <path d="M12 9v5"></path>
 
-                        <circle
-                            cx="12"
-                            cy="17.5"
-                            r="0.7"
-                        ></circle>
+                        <circle cx="12" cy="17.5" r="0.7"></circle>
 
                     </svg>
 
@@ -1403,26 +951,13 @@
 
                 icone = `
 
-                    <svg
-                        viewBox="0 0 24 24"
-                        aria-hidden="true"
-                    >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
 
-                        <circle
-                            cx="12"
-                            cy="12"
-                            r="9"
-                        ></circle>
+                        <circle cx="12" cy="12" r="9"></circle>
 
-                        <path
-                            d="M12 10v6"
-                        ></path>
+                        <path d="M12 10v6"></path>
 
-                        <circle
-                            cx="12"
-                            cy="7"
-                            r="0.7"
-                        ></circle>
+                        <circle cx="12" cy="7" r="0.7"></circle>
 
                     </svg>
 
@@ -1430,16 +965,9 @@
 
             }
 
+            const overlay = document.createElement("div");
 
-            /* Criar notificação */
-
-            const overlay =
-                document.createElement("div");
-
-
-            overlay.className =
-                "notificacao-overlay";
-
+            overlay.className = "notificacao-overlay";
 
             overlay.innerHTML = `
 
@@ -1449,19 +977,13 @@
                         ${icone}
                     </div>
 
-
                     <div class="notificacao-conteudo">
 
-                        <h2>
-                            ${titulo}
-                        </h2>
+                        <h2>${titulo}</h2>
 
-                        <p>
-                            ${mensagem}
-                        </p>
+                        <p>${mensagem}</p>
 
                     </div>
-
 
                     <div class="notificacao-acoes">
 
@@ -1481,19 +1003,12 @@
                             ""
                         }
 
-
                         <button
                             type="button"
                             class="notificacao-btn confirmar"
                             id="notificacaoConfirmar"
                         >
-                            ${
-                                mostrarCancelar
-                                ?
-                                "Continuar"
-                                :
-                                "Entendi"
-                            }
+                            ${mostrarCancelar ? "Continuar" : "Entendi"}
                         </button>
 
                     </div>
@@ -1502,83 +1017,50 @@
 
             `;
 
+            document.body.appendChild(overlay);
 
-            document.body.appendChild(
-                overlay
+            requestAnimationFrame(() => {
+
+                overlay.classList.add("visivel");
+
+            });
+
+            const cancelar = overlay.querySelector(
+                "#notificacaoCancelar"
             );
-
-
-            /* Ativar animação */
-
-            requestAnimationFrame(
-                function () {
-
-                    overlay.classList.add(
-                        "visivel"
-                    );
-
-                }
-            );
-
-
-            /* Cancelar */
-
-            const cancelar =
-                document.getElementById(
-                    "notificacaoCancelar"
-                );
-
 
             if (cancelar) {
 
                 cancelar.addEventListener(
                     "click",
-                    function () {
-
-                        fecharNotificacao();
-
-                    }
+                    fecharNotificacao
                 );
 
             }
 
-
-            /* Confirmar */
-
-            const confirmar =
-                document.getElementById(
-                    "notificacaoConfirmar"
-                );
-
+            const confirmar = overlay.querySelector(
+                "#notificacaoConfirmar"
+            );
 
             confirmar.addEventListener(
                 "click",
-                function () {
-
-                    if (callbackConfirmar) {
-
-                        callbackConfirmar();
-
-                    }
+                async () => {
 
                     fecharNotificacao();
+
+                    if (callbackConfirmar) {
+                        await callbackConfirmar();
+                    }
 
                 }
             );
 
-
-            /* Clicar fora */
-
             overlay.addEventListener(
                 "click",
-                function (evento) {
+                evento => {
 
-                    if (
-                        evento.target === overlay
-                    ) {
-
+                    if (evento.target === overlay) {
                         fecharNotificacao();
-
                     }
 
                 }
@@ -1593,49 +1075,360 @@
 
         function fecharNotificacao() {
 
-            const overlay =
-                document.querySelector(
-                    ".notificacao-overlay"
-                );
-
+            const overlay = document.querySelector(
+                ".notificacao-overlay"
+            );
 
             if (!overlay) {
                 return;
             }
 
+            overlay.classList.remove("visivel");
 
-            overlay.classList.remove(
-                "visivel"
-            );
+            setTimeout(() => {
+
+                overlay.remove();
+
+            }, 220);
+
+        }
 
 
-            setTimeout(
-                function () {
+        /* =====================================================
+           SOLICITAR SENHA COM NOTIFICAÇÃO PERSONALIZADA
+        ====================================================== */
 
-                    if (overlay) {
-                        overlay.remove();
+        function solicitarSenhaPersonalizada() {
+
+            return new Promise(resolve => {
+
+                const antiga = document.querySelector(
+                    ".notificacao-overlay"
+                );
+
+                if (antiga) {
+                    antiga.remove();
+                }
+
+                const overlay = document.createElement("div");
+
+                overlay.className = "notificacao-overlay";
+
+                overlay.innerHTML = `
+
+                    <div class="notificacao-card">
+
+                        <div class="notificacao-icone perigo">
+
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+
+                                <rect
+                                    x="3"
+                                    y="10"
+                                    width="18"
+                                    height="11"
+                                    rx="2"
+                                ></rect>
+
+                                <path d="M7 10V7a5 5 0 0 1 10 0v3"></path>
+
+                            </svg>
+
+                        </div>
+
+                        <div class="notificacao-conteudo">
+
+                            <h2>
+                                Confirme sua senha
+                            </h2>
+
+                            <p>
+                                Para sua segurança, digite sua senha atual para confirmar a exclusão da conta.
+                            </p>
+
+                        </div>
+
+                        <input
+                            type="password"
+                            id="senhaConfirmacao"
+                            class="notificacao-input"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            aria-label="Senha atual"
+                        >
+
+                        <div class="notificacao-acoes">
+
+                            <button
+                                type="button"
+                                class="notificacao-btn cancelar"
+                                id="senhaCancelar"
+                            >
+                                Cancelar
+                            </button>
+
+                            <button
+                                type="button"
+                                class="notificacao-btn confirmar"
+                                id="senhaConfirmar"
+                            >
+                                Confirmar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                document.body.appendChild(overlay);
+
+                requestAnimationFrame(() => {
+
+                    overlay.classList.add("visivel");
+
+                });
+
+                const campoSenha = overlay.querySelector(
+                    "#senhaConfirmacao"
+                );
+
+                const botaoCancelar = overlay.querySelector(
+                    "#senhaCancelar"
+                );
+
+                const botaoConfirmar = overlay.querySelector(
+                    "#senhaConfirmar"
+                );
+
+                let finalizado = false;
+
+                function concluir(valor) {
+
+                    if (finalizado) {
+                        return;
                     }
 
-                },
-                220
+                    finalizado = true;
+
+                    fecharNotificacao();
+
+                    resolve(valor);
+
+                }
+
+                botaoCancelar.addEventListener(
+                    "click",
+                    () => {
+
+                        concluir(null);
+
+                    }
+                );
+
+                botaoConfirmar.addEventListener(
+                    "click",
+                    () => {
+
+                        const senha = campoSenha.value;
+
+                        if (!senha.trim()) {
+
+                            campoSenha.focus();
+
+                            campoSenha.style.borderColor = "#c65353";
+
+                            return;
+
+                        }
+
+                        concluir(senha);
+
+                    }
+                );
+
+                campoSenha.addEventListener(
+                    "input",
+                    () => {
+
+                        campoSenha.style.borderColor = "#c5e3fc";
+
+                    }
+                );
+
+                campoSenha.addEventListener(
+                    "keydown",
+                    evento => {
+
+                        if (evento.key === "Enter") {
+                            botaoConfirmar.click();
+                        }
+
+                        if (evento.key === "Escape") {
+                            concluir(null);
+                        }
+
+                    }
+                );
+
+                overlay.addEventListener(
+                    "click",
+                    evento => {
+
+                        if (evento.target === overlay) {
+                            concluir(null);
+                        }
+
+                    }
+                );
+
+                setTimeout(() => {
+
+                    campoSenha.focus();
+
+                }, 250);
+
+            });
+
+        }
+
+
+        /* =====================================================
+           TRATAR ERROS DO FIREBASE
+        ====================================================== */
+
+        function tratarErroFirebase(erro) {
+
+            console.error("Erro no Firebase:", erro);
+
+            const codigo = erro && erro.code
+                ? erro.code
+                : "";
+
+            const mensagens = {
+
+                "auth/wrong-password":
+                    "A senha informada está incorreta.",
+
+                "auth/invalid-credential":
+                    "A senha está incorreta ou as credenciais são inválidas.",
+
+                "auth/requires-recent-login":
+                    "Por segurança, faça login novamente antes de realizar essa operação.",
+
+                "auth/too-many-requests":
+                    "Muitas tentativas foram realizadas. Aguarde um pouco e tente novamente.",
+
+                "auth/network-request-failed":
+                    "Não foi possível conectar ao Firebase. Verifique sua internet.",
+
+                "permission-denied":
+                    "O Firebase não permitiu acessar ou excluir os dados. Verifique as regras do Firestore.",
+
+                "unavailable":
+                    "O serviço está temporariamente indisponível. Tente novamente."
+
+            };
+
+            const mensagem = mensagens[codigo] ||
+                "Ocorreu um erro inesperado. Tente novamente.";
+
+            mostrarNotificacao(
+                "Não foi possível concluir",
+                mensagem,
+                "perigo"
             );
 
         }
 
 
         /* =====================================================
-           SAIR
+           VERIFICAR FIREBASE
         ====================================================== */
 
-        const btnSair =
-            document.getElementById(
-                "btnSair"
+        function obterServicosFirebase() {
+
+            if (
+                !window.firebase ||
+                !window.auth ||
+                !window.db
+            ) {
+
+                throw new Error(
+                    "Firebase não foi inicializado corretamente. Verifique o firebase-config.js."
+                );
+
+            }
+
+            return {
+                auth: window.auth,
+                db: window.db
+            };
+
+        }
+
+
+        /* =====================================================
+           CARREGAR USUÁRIO AUTENTICADO
+        ====================================================== */
+
+        try {
+
+            const { auth } = obterServicosFirebase();
+
+            auth.onAuthStateChanged(usuario => {
+
+                if (!usuario) {
+
+                    usuarioAtual = null;
+
+                    window.location.href = "{{ url_for('login') }}";
+
+                    return;
+
+                }
+
+                usuarioAtual = usuario;
+
+                emailUsuario.textContent =
+                    usuario.email || "E-mail não disponível";
+
+                if (usuario.photoURL) {
+                    fotoUsuario.src = usuario.photoURL;
+                }
+
+                btnSair.disabled = false;
+
+                btnExcluir.disabled = false;
+
+            });
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            emailUsuario.textContent = "Erro ao carregar a conta";
+
+            mostrarNotificacao(
+                "Erro de conexão",
+                "Não foi possível inicializar o Firebase. Confira a configuração da aplicação.",
+                "perigo"
             );
 
+        }
+
+
+        /* =====================================================
+           SAIR DA CONTA
+        ====================================================== */
 
         btnSair.addEventListener(
             "click",
-            function () {
+            () => {
+
+                if (!usuarioAtual || operacaoEmAndamento) {
+                    return;
+                }
 
                 mostrarNotificacao(
 
@@ -1647,22 +1440,34 @@
 
                     true,
 
-                    function () {
+                    async () => {
 
-                        /*
-                         * Futuramente conectar aqui
-                         * ao sistema de autenticação.
-                         */
+                        try {
 
-                        mostrarNotificacao(
+                            operacaoEmAndamento = true;
 
-                            "Tudo certo!",
+                            btnSair.disabled = true;
 
-                            "A função de sair será conectada ao sistema de autenticação.",
+                            btnExcluir.disabled = true;
 
-                            "normal"
+                            const { auth } = obterServicosFirebase();
 
-                        );
+                            await auth.signOut();
+
+                            window.location.href =
+                                "{{ url_for('login') }}";
+
+                        } catch (erro) {
+
+                            operacaoEmAndamento = false;
+
+                            btnSair.disabled = false;
+
+                            btnExcluir.disabled = false;
+
+                            tratarErroFirebase(erro);
+
+                        }
 
                     }
 
@@ -1673,45 +1478,215 @@
 
 
         /* =====================================================
-           EXCLUIR CONTA
+           EXCLUIR DOCUMENTOS DE UMA COLEÇÃO
         ====================================================== */
 
-        const btnExcluir =
-            document.getElementById(
-                "btnExcluir"
-            );
+        async function excluirDocumentosDaColecao(
+            referenciaColecao
+        ) {
 
+            const snapshot = await referenciaColecao.get();
+
+            const documentos = snapshot.docs;
+
+            for (
+                let i = 0;
+                i < documentos.length;
+                i += 400
+            ) {
+
+                const lote = documentos.slice(i, i + 400);
+
+                const batch = window.db.batch();
+
+                lote.forEach(documento => {
+
+                    batch.delete(documento.ref);
+
+                });
+
+                await batch.commit();
+
+            }
+
+        }
+
+
+        /* =====================================================
+           EXECUTAR EXCLUSÃO DA CONTA
+        ====================================================== */
+
+        async function executarExclusaoConta(senha) {
+
+            const usuario = usuarioAtual;
+
+            if (!usuario) {
+
+                mostrarNotificacao(
+                    "Sessão não encontrada",
+                    "Faça login novamente para continuar.",
+                    "perigo"
+                );
+
+                return;
+
+            }
+
+            try {
+
+                operacaoEmAndamento = true;
+
+                btnSair.disabled = true;
+
+                btnExcluir.disabled = true;
+
+                const { auth, db } = obterServicosFirebase();
+
+
+                /* 1. REAUTENTICAR USUÁRIO */
+
+                if (!usuario.email) {
+
+                    throw new Error(
+                        "Não foi possível identificar o e-mail da conta."
+                    );
+
+                }
+
+                const credencial =
+                    window.firebase.auth.EmailAuthProvider.credential(
+                        usuario.email,
+                        senha
+                    );
+
+                await usuario.reauthenticateWithCredential(
+                    credencial
+                );
+
+
+                /* 2. LOCALIZAR DADOS DO USUÁRIO */
+
+                const usuarioRef = db
+                    .collection("usuarios")
+                    .doc(usuario.uid);
+
+
+                /* 3. EXCLUIR SUBCOLEÇÃO DIÁRIO */
+
+                await excluirDocumentosDaColecao(
+                    usuarioRef.collection("diario")
+                );
+
+
+                /* 4. EXCLUIR HISTÓRICO DE FERRAMENTAS */
+
+                await excluirDocumentosDaColecao(
+                    usuarioRef.collection("historico_ferramentas")
+                );
+
+
+                /* 5. EXCLUIR DOCUMENTO PRINCIPAL */
+
+                await usuarioRef.delete();
+
+
+                /* 6. EXCLUIR CONTA DO FIREBASE AUTH */
+
+                await usuario.delete();
+
+
+                /* 7. REDIRECIONAR */
+
+                usuarioAtual = null;
+
+                window.location.href =
+                    "{{ url_for('login') }}";
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro durante a exclusão da conta:",
+                    erro
+                );
+
+                operacaoEmAndamento = false;
+
+                btnSair.disabled = false;
+
+                btnExcluir.disabled = false;
+
+
+                if (
+                    erro.code === "auth/wrong-password" ||
+                    erro.code === "auth/invalid-credential"
+                ) {
+
+                    tratarErroFirebase(erro);
+
+                    return;
+
+                }
+
+
+                if (
+                    erro.code === "auth/requires-recent-login"
+                ) {
+
+                    tratarErroFirebase(erro);
+
+                    return;
+
+                }
+
+
+                mostrarNotificacao(
+                    "Erro durante a exclusão",
+                    "Não foi possível concluir toda a exclusão. Alguns dados podem já ter sido apagados. Verifique o Firebase antes de tentar novamente.",
+                    "perigo"
+                );
+
+            }
+
+        }
+
+
+        /* =====================================================
+           BOTÃO EXCLUIR CONTA
+        ====================================================== */
 
         btnExcluir.addEventListener(
             "click",
-            function () {
+            () => {
+
+                if (!usuarioAtual || operacaoEmAndamento) {
+                    return;
+                }
 
                 mostrarNotificacao(
 
                     "Excluir sua conta?",
 
-                    "Essa ação será permanente e não poderá ser desfeita.",
+                    "Essa ação é permanente. Seus dados conhecidos no Firestore e sua conta de acesso serão excluídos.",
 
                     "perigo",
 
                     true,
 
-                    function () {
+                    async () => {
 
                         /*
-                         * Futuramente conectar aqui
-                         * à exclusão real da conta.
+                         * Solicitar senha usando a notificação
+                         * personalizada do próprio site.
                          */
 
-                        mostrarNotificacao(
+                        const senha =
+                            await solicitarSenhaPersonalizada();
 
-                            "Exclusão de conta",
+                        if (senha === null) {
+                            return;
+                        }
 
-                            "A exclusão da conta será conectada ao sistema de usuários.",
-
-                            "perigo"
-
-                        );
+                        await executarExclusaoConta(senha);
 
                     }
 
@@ -1720,10 +1695,7 @@
             }
         );
 
-
     </script>
 
-
 </body>
-
 </html>
